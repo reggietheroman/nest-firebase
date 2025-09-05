@@ -1,10 +1,13 @@
 import { Module, Global } from '@nestjs/common';
-import { createConfigurableModule } from '@nestjs/common';
+import { ConfigurableModuleBuilder } from '@nestjs/common';
+import { FIREBASE_APP, FIREBASE_AUTH, FIREBASE_FIRESTORE, FIREBASE_STORAGE, FIREBASE_BUCKET } from './firebase.tokens';
 import { FirebaseAdminOptions } from './firebase.types';
 import * as admin from 'firebase-admin';
 
 const { ConfigurableModuleClass, MODULE_OPTIONS_TOKEN } =
-  createConfigurableModule<FirebaseAdminOptions>();
+  new ConfigurableModuleBuilder<FirebaseAdminOptions>()
+    .setFactoryMethodName('register')
+    .build();
 
 @Global()
 @Module({
