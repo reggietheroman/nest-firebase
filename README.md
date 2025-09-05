@@ -117,3 +117,19 @@ export class UploadService {
 ## License
 
 MIT
+
+## Testing
+
+Tests use [Jest](https://jestjs.io/)
+
+**run:**
+```
+pnpm test
+```
+
+**or in watch mode:**
+```
+pnpm test:watch
+```
+
+`__tests__` directory contain the test specs and `test` contains test utilities and setup code.
