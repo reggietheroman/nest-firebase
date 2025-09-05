@@ -1,4 +1,3 @@
-// firebase-storage.module.ts
 import { Module } from '@nestjs/common';
 import { FirebaseCoreModule } from '../core/firebase-core.module';
 @Module({ imports: [FirebaseCoreModule], exports: [FirebaseCoreModule] })

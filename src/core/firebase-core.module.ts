@@ -1,4 +1,3 @@
-// firebase-core.module.ts
 import { Module, Global } from '@nestjs/common';
 import { createConfigurableModule } from '@nestjs/common';
 import { FirebaseAdminOptions } from './firebase.types';

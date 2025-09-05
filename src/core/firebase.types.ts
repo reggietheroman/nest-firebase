@@ -1,4 +1,3 @@
-// firebase.types.ts
 export interface FirebaseAdminOptions {
   projectId: string;
   clientEmail: string;

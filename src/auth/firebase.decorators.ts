@@ -1,4 +1,3 @@
-// firebase.decorators.ts
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 export const FirebaseUser = createParamDecorator((_, ctx: ExecutionContext) => {
   const req = ctx.switchToHttp().getRequest();

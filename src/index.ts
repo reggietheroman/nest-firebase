@@ -1,4 +1,3 @@
-// index.ts
 export * from './core/firebase-core.module';
 export * from './core/firebase.tokens';
 export * from './core/firebase.types';

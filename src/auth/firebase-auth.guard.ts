@@ -1,4 +1,3 @@
-// firebase-auth.guard.ts
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException, Inject, Optional } from '@nestjs/common';
 import { FIREBASE_AUTH } from '../core/firebase.tokens';
 import type { auth } from 'firebase-admin';
