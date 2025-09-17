@@ -3,6 +3,7 @@ import { ConfigurableModuleBuilder } from '@nestjs/common';
 import { FIREBASE_APP, FIREBASE_AUTH, FIREBASE_FIRESTORE, FIREBASE_STORAGE, FIREBASE_BUCKET } from './firebase.tokens';
 import { FirebaseAdminOptions } from './firebase.types';
 import * as admin from 'firebase-admin';
+import { getApps, getApp, initializeApp, applicationDefault, cert } from 'firebase-admin/app';
 
 const { ConfigurableModuleClass, MODULE_OPTIONS_TOKEN } =
   new ConfigurableModuleBuilder<FirebaseAdminOptions>()
@@ -15,22 +16,26 @@ const { ConfigurableModuleClass, MODULE_OPTIONS_TOKEN } =
     {
       provide: FIREBASE_APP,
       useFactory: (opts: FirebaseAdminOptions) => {
+        const targetName = opts.appName ?? '[DEFAULT]';
+        const hasApp = getApps().some(a => a.name === targetName);
+
         const creds = {
           projectId: opts.projectId,
           clientEmail: opts.clientEmail,
           privateKey: opts.privateKey.replace(/\\n/g, '\n'),
         };
 
-        // Init (idempotent by name)
-        const app = admin.apps.find(a => a.name === (opts.appName ?? '[DEFAULT]'))
-          ?? admin.initializeApp(
-               {
-                 credential: admin.credential.cert(creds as any),
-                 storageBucket: opts.storageBucket,
-                 databaseURL: opts.databaseURL,
-               },
-               opts.appName, // undefined => default app
-             );
+        const app = hasApp
+          ? getApp(targetName)
+          : initializeApp(
+              {
+                ...({ credential: cert(creds as any) }),
+                projectId: opts.projectId,
+                storageBucket: opts.storageBucket,
+                databaseURL: opts.databaseURL,
+              },
+              opts.appName,
+            );
 
         // Emulators (optional)
         if (opts.emulators?.auth) process.env.FIREBASE_AUTH_EMULATOR_HOST = opts.emulators.auth;
