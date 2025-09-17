@@ -118,7 +118,7 @@ export class UploadService {
 
 MIT
 
-## Testing
+## Unit Testing
 
 Tests use [Jest](https://jestjs.io/)
 
@@ -133,3 +133,7 @@ pnpm test:watch
 ```
 
 `__tests__` directory contain the test specs and `test` contains test utilities and setup code.
+
+## E2E Testing
+
+`TODO`
